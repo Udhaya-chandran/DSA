@@ -76,17 +76,41 @@ void main() {
   //second largest
 
   List<int> number = [10, 45, 20, 89, 670, 34, 89, 56];
+
   int first_largest = number[0];
   int second_largest = number[0];
+
   for (int i = 0; i < number.length; i++) {
     print(number[i]);
+
     if (number[i] > first_largest) {
       second_largest = first_largest;
       first_largest = number[i];
-    }
-    else if ( number[i] > second_largest && number[i] < first_largest) {
+    } else if (number[i] > second_largest && number[i] < first_largest) {
       second_largest = number[i];
     }
   }
-  print('first_largest $first_largest , second_largest : $second_largest');
+
+  print('first_largest $first_largest, second_largest: $second_largest');
+
+  List<int> o = [10, 20, 10, 30, 20, 40, 10, 50];
+  List<int> dublicate = [];
+  for (int i in o) {
+    if (dublicate.contains(i)) {
+      dublicate = [];
+    } else {
+      dublicate.add(i);
+    }
+  }
+
+  for (int i = 0; i < o.length; i++) {
+    int count = 0;
+    for (int j = 0; j < o.length; j++) {
+      if (o[i] == o[j]) {
+        count++;
+      }
+    }
+      print('${o[i]} appears $count times');
+
+  }
 }
